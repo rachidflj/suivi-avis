@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUIVI des AVIS</title>
+<meta name="claude:search" content="Plateforme web de suivi des avis (ordres de travail) pour les clients d'un atelier de fabrication mécanique. Le client saisit son code service, saisit son numéro d'avis et voit l'état global de l'OT et l'avancement de chaque section (préparation, débitage, machines-outils, chaudronnerie, ajustage, contrôle). Bannière illustrée avec une carte verte et un bouton Commencer, dans l'esprit d'un formulaire Microsoft Forms. Un espace atelier permet d'importer les données en CSV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1ec,#111613);--card:light-dark(#fff,#1b221d);--ink:light-dark(#17201a,#e8ede9);--mut:light-dark(#5b665e,#9eaaa1);--line:light-dark(#d9dfd9,#2d372f);--g:#3f6b1c;--g2:light-dark(#2f5413,#7fb24a);--ok:#2e7d32;--run:#c77700;--ko:#c62828;--no:#78838a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit}
+h1,h2{line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:#5f7a86;min-height:520px;overflow:hidden}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;max-width:1100px;margin:0 auto;padding:56px 20px 40px}
+.panel{background:rgba(63,107,28,.94);color:#fff;max-width:760px;padding:48px 40px 40px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.panel h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.panel h1 span{display:block;font-weight:600;font-size:.62em;margin-top:10px;opacity:.95}
+.panel p{max-width:60ch;margin:26px 0 0;font-size:17px}
+.start{display:flex;justify-content:flex-end;max-width:1100px;margin:-28px auto 0;padding:0 20px;position:relative}
+.btn{background:var(--g);color:#fff;border:0;border-radius:6px;padding:0 26px;min-height:48px;font-weight:800;cursor:pointer;font-size:17px}
+.btn:hover{background:#345a16}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9bd05a;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--g2);border:2px solid var(--g2)}
+</style>
+<header class="hero">
+  <svg class="bg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="520" fill="#6b8691"/>
+    <g stroke="#88a3ad" stroke-width="1" opacity=".55">
+      <path d="M0 40H1200M0 80H1200M0 120H1200M0 160H1200M0 200H1200M0 240H1200M0 280H1200M0 320H1200M0 360H1200M0 400H1200M0 440H1200M0 480H1200"/>
+      <path d="M40 0V520M80 0V520M120 0V520M160 0V520M200 0V520M240 0V520M280 0V520M320 0V520M360 0V520M400 0V520M440 0V520M480 0V520M520 0V520M560 0V520M600 0V520M640 0V520M680 0V520M720 0V520M760 0V520M800 0V520M840 0V520M880 0V520M920 0V520M960 0V520M1000 0V520M1040 0V520M1080 0V520M1120 0V520M1160 0V520"/>
+    </g>
+    <!-- plan de pièce -->
+    <g fill="none" stroke="#e9f0f2" stroke-width="2.5" opacity=".9">
+      <rect x="860" y="70" width="260" height="150" rx="6"/>
+      <circle cx="930" cy="145" r="34"/><circle cx="930" cy="145" r="14"/>
+      <circle cx="1060" cy="105" r="10"/><circle cx="1060" cy="185" r="10"/>
+      <path d="M860 250H1120M860 242V258M1120 242V258" stroke-width="1.5"/>
+      <path d="M1150 70V220M1142 70H1158M1142 220H1158" stroke-width="1.5"/>
+    </g>
+    <text x="975" y="275" fill="#e9f0f2" font-family="Overpass,sans-serif" font-size="15">260 mm</text>
+    <!-- engrenages -->
+    <g fill="#d7a531" transform="translate(1010 400)">
+      <circle r="70"/><g id="t"><rect x="-12" y="-88" width="24" height="24" rx="3"/></g>
+      <use href="#t" transform="rotate(30)"/><use href="#t" transform="rotate(60)"/><use href="#t" transform="rotate(90)"/><use href="#t" transform="rotate(120)"/><use href="#t" transform="rotate(150)"/><use href="#t" transform="rotate(180)"/><use href="#t" transform="rotate(210)"/><use href="#t" transform="rotate(240)"/><use href="#t" transform="rotate(270)"/><use href="#t" transform="rotate(300)"/><use href="#t" transform="rotate(330)"/>
+      <circle r="26" fill="#6b8691"/>
+    </g>
+    <g fill="#c9d4d8" transform="translate(1135 300)">
+      <circle r="42"/><g id="u"><rect x="-8" y="-55" width="16" height="16" rx="2"/></g>
+      <use href="#u" transform="rotate(45)"/><use href="#u" transform="rotate(90)"/><use href="#u" transform="rotate(135)"/><use href="#u" transform="rotate(180)"/><use href="#u" transform="rotate(225)"/><use href="#u" transform="rotate(270)"/><use href="#u" transform="rotate(315)"/>
+      <circle r="15" fill="#6b8691"/>
+    </g>
+    <!-- clé plate -->
+    <g transform="translate(70 470) rotate(-28)" fill="#2c3a40" opacity=".55">
+      <rect x="0" y="-11" width="260" height="22" rx="11"/>
+      <path d="M250 -34a38 38 0 1 0 0 68l10 -18h26v-32h-26z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="panel">
+      <h1>SUIVI des AVIS<span>Atelier de fabrication mécanique</span></h1>
+      <p>Consultez l'état de votre avis – terminé, en cours ou bloqué – à partir de votre numéro d'avis.</p>
+    </div>
+  </div>
+</header>
+<div class="start"><button class="btn" id="go">Commencer</button></div>
+
+<style>
+main{max-width:820px;margin:0 auto;padding:36px 16px 60px;display:grid;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px}
+.card h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 20px}
+label{display:block;font-weight:800;margin:18px 0 8px}
+label i{color:var(--ko);font-style:normal}
+input,select,textarea{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.err{color:var(--ko);font-weight:600;margin:14px 0 0;min-height:1em}
+.hide{display:none}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+</style>
+<main id="main">
+  <section class="card" id="form">
+    <h2>Rechercher mon avis</h2>
+    <p class="sub">Seul le numéro d'avis est obligatoire.</p>
+    <form id="f" novalidate>
+      <label for="service">Service</label>
+      <input id="service" autocomplete="off" placeholder="ex. A" style="text-transform:uppercase">
+      <label for="avis">Numéro d'avis <i>*</i></label>
+      <input id="avis" inputmode="numeric" autocomplete="off" placeholder="ex. CMD1001" style="text-transform:uppercase">
+      <label for="email">Adresse e-mail (facultatif – pour recevoir le résultat)</label>
+      <input id="email" type="email" autocomplete="email" placeholder="vous@exemple.com">
+      <p class="err" id="err" role="alert"></p>
+      <div class="row"><button class="btn" type="submit">Voir l'avancement</button></div>
+    </form>
+    <p class="note" id="demo">Données d'exemple chargées – essayez CMD1001 (terminé), CMD1002 (en cours) ou CMD1004 (bloqué).</p>
+  </section>
+
+<style>
+.res-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:22px 0}
+.meta div{border-left:3px solid var(--line);padding-left:10px}
+.meta small{display:block;color:var(--mut);font-size:13px}
+.meta b{font-size:18px}
+.badge{display:inline-block;padding:8px 16px;border-radius:999px;color:#fff;font-weight:800;font-size:15px}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--g2);transition:width .6s}
+.steps{list-style:none;margin:26px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.dot{width:22px;height:22px;border-radius:50%;border:3px solid currentColor}
+.dot.f{background:currentColor}
+.st{font-weight:800;font-size:14px}
+.motif{margin:20px 0 0;padding:14px 16px;border-radius:6px;background:light-dark(#fff4e0,#33270f);border-left:4px solid var(--run)}
+.motif.ko{background:light-dark(#fdeaea,#361616);border-color:var(--ko)}
+</style>
+  <section class="card hide" id="res" aria-live="polite"></section>
+
+<style>
+details.card summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+textarea{min-height:150px;font-family:ui-monospace,monospace;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13px;overflow-x:auto}
+</style>
+  <details class="card" id="admin">
+    <summary>Espace atelier – importer les données</summary>
+    <p class="sub" style="margin-top:12px">Exportez la feuille « Reference Mecanique » (Feuille 7) en CSV (Fichier › Télécharger › CSV), puis importez-la ici ou collez son contenu. Colonnes reconnues :</p>
+    <pre>numero_AVIS, SERVICE, statut, date_livraison, motif_blocage</pre>
+    <p class="note">Valeurs de statut : TERMINEE, EN COURS, BLOQUEE.</p>
+    <label for="file">Fichier CSV</label>
+    <input type="file" id="file" accept=".csv,text/csv">
+    <label for="csv">… ou coller le CSV</label>
+    <textarea id="csv" placeholder="SERVICE,NUMERO_AVIS,NUMERO-OT,PREPARATION,..."></textarea>
+    <div class="row"><button class="btn" id="imp" type="button">Importer</button><button class="btn ghost" id="reset" type="button">Revenir aux données d'exemple</button></div>
+    <p class="note" id="imsg"></p>
+  </details>
+</main>
+
+<script>
+{
+// ====== CONFIGURATION ======
+// URL de l'application Web Google Apps Script (Déployer > Gérer les déploiements). Vide = mode démo
+const WEBHOOK_URL='https://script.google.com/macros/s/AKfycbwxi_mWI5jUkVJWF3rjQi0Nb3TItMblTLanFdprX_UfmQCC2kxiziIGUxB2Rltf-5rO/exec';
+// ===========================
+const SAMPLE=[
+ {numero_AVIS:'CMD1001',SERVICE:'A',statut:'TERMINEE',date_livraison:'',motif_blocage:''},
+ {numero_AVIS:'CMD1002',SERVICE:'B',statut:'EN COURS',date_livraison:'',motif_blocage:''},
+ {numero_AVIS:'CMD1003',SERVICE:'C',statut:'EN COURS',date_livraison:'',motif_blocage:''},
+ {numero_AVIS:'CMD1004',SERVICE:'D',statut:'BLOQUEE',date_livraison:'',motif_blocage:'Attente matière'},
+ {numero_AVIS:'CMD1005',SERVICE:'E',statut:'TERMINEE',date_livraison:'',motif_blocage:''}
+];
+const KEY='suivi-avis-data';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+const keyOf=h=>norm(h).replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');
+const pick=(r,...k)=>{for(const x of k)if(r[x]!=null&&String(r[x]).trim()!=='')return String(r[x]).trim();return''};
+// Met une ligne (CSV, démo ou réponse n8n) au même format
+function clean(o){const r={};for(const [k,v] of Object.entries(o||{}))r[keyOf(k)]=v;
+  return{avis:pick(r,'NUMERO_AVIS','AVIS'),service:pick(r,'SERVICE'),statut:pick(r,'ETAT_GLOBAL','STATUT','ETAT'),
+    date:pick(r,'DATE_LIVRAISON'),motif:pick(r,'MOTIF_BLOCAGE','MOTIF','MOTIVE')}}
+let rows=SAMPLE.map(clean),custom=false;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length){rows=s;custom=true}}catch(e){}
+
+function etat(v){const n=norm(v);
+  if(n.startsWith('TERMIN'))return['TERMINÉ','var(--ok)',2];
+  if(n.startsWith('BLOQU'))return['BLOQUÉ','var(--ko)',1];
+  return['EN COURS','var(--run)',1]}
+
+function show(r){
+  const [g,col,step]=etat(r.statut);const bloc=g==='BLOQUÉ';
+  const steps=[['Avis enregistré','Votre demande est reçue par l\'atelier'],
+               [bloc?'Bloqué':'En fabrication',bloc?'La fabrication est à l\'arrêt':'Votre pièce est en cours de fabrication'],
+               ['Terminé','Votre pièce est prête']];
+  $('res').innerHTML=`
+   <div class="res-top"><div><h2>Avis ${esc(r.avis)}</h2><p class="sub" style="margin:0">${r.service?'Service '+esc(r.service):'Atelier de fabrication mécanique'}</p></div>
+   <span class="badge" style="background:${col}">${g}</span></div>
+   ${r.date?`<div class="meta"><div><small>Date de livraison</small><b>${esc(r.date)}</b></div></div>`:''}
+   ${bloc?`<p class="motif ko"><b>Motif du blocage :</b> ${esc(r.motif||'non précisé – contactez l\'atelier')}</p>`:''}
+   <ol class="steps">${steps.map(([t,d],i)=>{
+     const c=i<step||(i===step&&g==='TERMINÉ')?'var(--ok)':i===step?col:'var(--no)';
+     const done=i<step||g==='TERMINÉ';
+     return`<li><span class="dot ${done||i===step?'f':''}" style="color:${c}"></span><span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span><span class="st" style="color:${c}">${done?'Fait':i===step?g:'À venir'}</span></li>`}).join('')}</ol>
+   <div class="row"><button class="btn ghost" id="again" type="button">Nouvelle recherche</button></div>`;
+  $('res').classList.remove('hide');
+  $('again').onclick=()=>{$('res').classList.add('hide');$('avis').value='';$('avis').focus();$('form').scrollIntoView({behavior:'smooth'})};
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const notFound=()=>{$('res').classList.add('hide');$('err').textContent='Aucun avis trouvé avec ce numéro. Vérifiez le numéro ou contactez l\'atelier.'};
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();$('err').textContent='';
+  const s=$('service').value.trim().toUpperCase(),a=$('avis').value.trim().toUpperCase(),m=$('email').value.trim();
+  if(!a){$('err').textContent='Merci de renseigner votre numéro d\'avis.';return}
+  if(WEBHOOK_URL){
+    const b=e.submitter||$('f').querySelector('button');b.disabled=true;b.textContent='Recherche…';
+    fetch(WEBHOOK_URL+(WEBHOOK_URL.includes('?')?'&':'?')+new URLSearchParams({avis:a,service:s,email:m}))
+      .then(x=>x.json())
+      .then(d=>{const o=Array.isArray(d)?d[0]:d;if(!o||o.found===false)return notFound();
+        const r=clean(o);if(!r.avis)r.avis=a;show(r)})
+      .catch(()=>{$('err').textContent='Service momentanément indisponible. Réessayez dans quelques minutes.'})
+      .finally(()=>{b.disabled=false;b.textContent='Voir l\'avancement'});
+    return}
+  const r=rows.find(x=>norm(x.avis)===a);
+  r?show(r):notFound();
+});
+$('go').onclick=()=>{$('form').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('avis').focus(),400)};
+
+function parseCSV(t){
+  const l0=t.split('\n')[0];const sep=(l0.match(/;/g)||[]).length>(l0.match(/,/g)||[]).length?';':',';
+  const out=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===sep){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))out.push(row);row=[]}
+    else f+=c}
+  row.push(f);if(row.some(x=>x.trim()))out.push(row);
+  const head=out.shift()||[];
+  return out.map(r=>clean(Object.fromEntries(head.map((h,i)=>[h,(r[i]??'').trim()]))));
+}
+function load(text){
+  const data=parseCSV(text).filter(r=>r.avis);
+  if(!data.length){$('imsg').textContent='Import refusé : il faut au moins la colonne numero_AVIS.';return}
+  rows=data;custom=true;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+  $('demo').classList.add('hide');$('imsg').textContent=`${data.length} avis importés.`;
+}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)};
+$('imp').onclick=()=>{if($('csv').value.trim())load($('csv').value);else $('imsg').textContent='Collez un CSV ou choisissez un fichier.'};
+$('reset').onclick=()=>{rows=SAMPLE.map(clean);custom=false;try{localStorage.removeItem(KEY)}catch(e){}$('demo').classList.remove('hide');$('imsg').textContent='Données d\'exemple rétablies.'};
+
+if(WEBHOOK_URL){$('admin').remove();$('demo').classList.add('hide')}
+else $('demo').classList.toggle('hide',custom);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#service,#avis,#email').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
