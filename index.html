@@ -67,7 +67,7 @@ h1,h2{line-height:1.05;margin:0}
   </svg>
   <div class="wrap">
     <div class="panel">
-      <h1>SUIVI des AVIS<span>Atelier de fabrication mécanique</span></h1>
+      <h1>SUIVI des AVIS<span>Ateliers Centraux</span></h1>
       <p>Consultez l'état de votre avis – terminé, en cours ou bloqué – à partir de votre numéro d'avis.</p>
     </div>
   </div>
@@ -179,7 +179,7 @@ function show(r){
                [bloc?'Bloqué':'En fabrication',bloc?'La fabrication est à l\'arrêt':'Votre pièce est en cours de fabrication'],
                ['Terminé','Votre pièce est prête']];
   $('res').innerHTML=`
-   <div class="res-top"><div><h2>Avis ${esc(r.avis)}</h2><p class="sub" style="margin:0">${r.service?'Service '+esc(r.service):'Atelier de fabrication mécanique'}</p></div>
+   <div class="res-top"><div><h2>Avis ${esc(r.avis)}</h2><p class="sub" style="margin:0">${r.service?'Service '+esc(r.service):'Ateliers Centraux'}</p></div>
    <span class="badge" style="background:${col}">${g}</span></div>
    ${r.date?`<div class="meta"><div><small>Date de livraison</small><b>${esc(r.date)}</b></div></div>`:''}
    ${bloc?`<p class="motif ko"><b>Motif du blocage :</b> ${esc(r.motif||'non précisé – contactez l\'atelier')}</p>`:''}
