@@ -23,7 +23,7 @@ h1,h2{line-height:1.05;margin:0}
 .hero{position:relative;background:#5f7a86;min-height:520px;overflow:hidden}
 .hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;max-width:1100px;margin:0 auto;padding:56px 20px 40px}
-.panel{background:rgba(63,107,28,.94);color:#fff;max-width:860px;padding:38px 40px;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.panel{background:#3f6b1c;color:#fff;max-width:860px;padding:38px 40px;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .brand-head{display:flex;align-items:center;gap:24px}
 .ocp-logo{width:126px;height:126px;object-fit:contain;background:#fff;border-radius:8px;padding:5px;flex:0 0 auto}
 @media(max-width:600px){.panel{padding:26px 22px}.brand-head{align-items:flex-start;gap:14px}.ocp-logo{width:82px;height:82px}.panel h1{font-size:clamp(27px,8vw,38px)}}
@@ -101,13 +101,13 @@ input,select,textarea{width:100%;min-height:48px;font-size:16px;padding:10px 12p
       <label for="service">Service</label>
       <input id="service" autocomplete="off" placeholder="ex. A" style="text-transform:uppercase">
       <label for="avis">Numéro d'avis <i>*</i></label>
-      <input id="avis" inputmode="numeric" autocomplete="off" placeholder="ex. CMD1001" style="text-transform:uppercase">
+      <input id="avis" inputmode="numeric" autocomplete="off" placeholder="ex. 4003001" style="text-transform:uppercase">
       <label for="email">Adresse e-mail (facultatif – pour recevoir le résultat)</label>
       <input id="email" type="email" autocomplete="email" placeholder="vous@exemple.com">
       <p class="err" id="err" role="alert"></p>
       <div class="row"><button class="btn" type="submit">Voir l'avancement</button></div>
     </form>
-    <p class="note" id="demo">Données d'exemple chargées – essayez CMD1001 (terminé), CMD1002 (en cours) ou CMD1004 (bloqué).</p>
+    <p class="note" id="demo">Données d'exemple chargées – essayez 4003001 (terminé), 4003002 (en cours) ou 4003004 (bloqué).</p>
   </section>
 
 <style>
@@ -155,11 +155,11 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:
 const WEBHOOK_URL='https://script.google.com/macros/s/AKfycbwxi_mWI5jUkVJWF3rjQi0Nb3TItMblTLanFdprX_UfmQCC2kxiziIGUxB2Rltf-5rO/exec';
 // ===========================
 const SAMPLE=[
- {numero_AVIS:'CMD1001',SERVICE:'A',statut:'TERMINEE',date_livraison:'',motif_blocage:''},
- {numero_AVIS:'CMD1002',SERVICE:'B',statut:'EN COURS',date_livraison:'',motif_blocage:''},
- {numero_AVIS:'CMD1003',SERVICE:'C',statut:'EN COURS',date_livraison:'',motif_blocage:''},
- {numero_AVIS:'CMD1004',SERVICE:'D',statut:'BLOQUEE',date_livraison:'',motif_blocage:'Attente matière'},
- {numero_AVIS:'CMD1005',SERVICE:'E',statut:'TERMINEE',date_livraison:'',motif_blocage:''}
+ {numero_AVIS:'4003001',SERVICE:'A',statut:'TERMINEE',date_livraison:'',motif_blocage:''},
+ {numero_AVIS:'4003002',SERVICE:'B',statut:'EN COURS',date_livraison:'',motif_blocage:''},
+ {numero_AVIS:'4003003',SERVICE:'C',statut:'EN COURS',date_livraison:'',motif_blocage:''},
+ {numero_AVIS:'4003004',SERVICE:'D',statut:'BLOQUEE',date_livraison:'',motif_blocage:'Attente matière'},
+ {numero_AVIS:'4003005',SERVICE:'E',statut:'TERMINEE',date_livraison:'',motif_blocage:''}
 ];
 const KEY='suivi-avis-data';
 const $=id=>document.getElementById(id);
